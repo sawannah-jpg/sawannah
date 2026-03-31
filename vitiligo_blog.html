@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Is My Skin Losing Its Colour? — Understanding Vitiligo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #faf6f0;
+    --warm: #f2e8d9;
+    --patch1: #e8d5c4;
+    --patch2: #ffffff;
+    --accent: #c17b5c;
+    --accent2: #7b9e8b;
+    --accent3: #d4a5a0;
+    --text: #2d2d2d;
+    --muted: #6b6b6b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: 0; bottom: 0;
+    width: 80px;
+    background: var(--ink);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    z-index: 3;
+  }
+
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.12;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent3);
+  }
+
+  .hero-desc {
+    color: #aab4c4;
+    font-size: 1rem;
+    max-width: 380px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #fff;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+  }
+
+  .byline-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Skin patch illustration */
+  .skin-canvas {
+    width: 100%; height: 100%;
+    background: var(--patch1);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .patch-blob {
+    position: absolute;
+    border-radius: 50% 30% 60% 40% / 40% 60% 30% 50%;
+    background: rgba(255,255,255,0.85);
+    animation: morph 8s ease-in-out infinite alternate;
+  }
+
+  .blob1 { width: 220px; height: 180px; top: 15%; left: 20%; animation-delay: 0s; opacity: 0.9; }
+  .blob2 { width: 140px; height: 120px; top: 55%; left: 50%; animation-delay: -3s; border-radius: 60% 40% 30% 70% / 50% 40% 60% 30%; }
+  .blob3 { width: 80px; height: 70px; top: 30%; left: 60%; animation-delay: -5s; border-radius: 30% 70% 50% 60% / 60% 40% 70% 30%; opacity: 0.7; }
+  .blob4 { width: 50px; height: 45px; top: 70%; left: 25%; animation-delay: -2s; opacity: 0.6; }
+
+  @keyframes morph {
+    0%   { border-radius: 50% 30% 60% 40% / 40% 60% 30% 50%; transform: scale(1); }
+    50%  { border-radius: 30% 60% 40% 70% / 60% 30% 70% 40%; transform: scale(1.03); }
+    100% { border-radius: 70% 40% 30% 60% / 30% 70% 40% 60%; transform: scale(0.97); }
+  }
+
+  .skin-label {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── ARTICLE BODY ── */
+  .article {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px 120px;
+  }
+
+  .intro-pull {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--ink);
+    border-left: 4px solid var(--accent);
+    padding-left: 28px;
+    margin: 0 0 56px;
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 60px 0 20px;
+    position: relative;
+  }
+
+  h2::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  p { margin-bottom: 22px; font-size: 1.05rem; color: var(--text); }
+
+  strong { font-weight: 500; color: var(--ink); }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    margin: 48px 0;
+    border-radius: 4px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 6px 1fr;
+  }
+
+  .callout-bar { background: var(--accent2); }
+  .callout-body { background: #eef3f0; padding: 28px 32px; }
+  .callout-body.warm { background: #f9f0ea; }
+  .callout-bar.warm { background: var(--accent); }
+
+  .callout-title {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .callout-title.warm { color: var(--accent); }
+
+  /* ── PROCESS STEPS ── */
+  .steps {
+    margin: 52px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    position: relative;
+    padding-bottom: 36px;
+  }
+
+  .step:last-child { padding-bottom: 0; }
+
+  .step-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .step:not(:last-child) .step-num::after {
+    content: '';
+    position: absolute;
+    top: 48px; left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: calc(100% + 36px - 48px);
+    background: #d8cfc4;
+  }
+
+  .step-content { padding-top: 10px; }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  /* ── STAT BLOCK ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin: 52px 0;
+  }
+
+  .stat-card {
+    background: var(--ink);
+    color: #fff;
+    padding: 32px 24px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--accent3);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .stat-label { font-size: 0.85rem; color: #aab4c4; line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #aab4c4;
+    text-align: center;
+    padding: 48px 40px;
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+
+  footer strong { color: #fff; }
+
+  footer .refs { 
+    max-width: 700px; margin: 24px auto 0; 
+    text-align: left; 
+    border-top: 1px solid #2a3044; 
+    padding-top: 24px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+
+  footer .ref-title {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: none; }
+  }
+
+  .article h2, .article p, .callout, .steps, .stat-row {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  /* stagger via JS would be ideal; use CSS delays as approximation */
+  .article > *:nth-child(1) { animation-delay: 0.1s; }
+  .article > *:nth-child(2) { animation-delay: 0.2s; }
+  .article > *:nth-child(3) { animation-delay: 0.3s; }
+  .article > *:nth-child(4) { animation-delay: 0.35s; }
+  .article > *:nth-child(5) { animation-delay: 0.4s; }
+  .article > *:nth-child(6) { animation-delay: 0.45s; }
+  .article > *:nth-child(7) { animation-delay: 0.5s; }
+  .article > *:nth-child(8) { animation-delay: 0.55s; }
+  .article > *:nth-child(9) { animation-delay: 0.6s; }
+  .article > *:nth-child(10) { animation-delay: 0.65s; }
+  .article > *:nth-child(11) { animation-delay: 0.7s; }
+  .article > *:nth-child(12) { animation-delay: 0.75s; }
+  .article > *:nth-child(n+13) { animation-delay: 0.8s; }
+
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 320px; }
+    .hero-left::after { display: none; }
+    .hero-left { padding: 60px 28px; }
+    .stat-row { grid-template-columns: 1fr; }
+    .article { padding: 60px 24px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="kicker">Health & Science — Skin Conditions</p>
+    <h1>Why Is My Skin<br>Losing Its <em>Colour?</em></h1>
+    <p class="hero-desc">Vitiligo affects millions of people — and nearly half of all cases begin before the age of 20. Here's what's actually happening inside your skin, explained without the jargon.</p>
+    <div class="byline">
+      <div class="byline-dot"></div>
+      <span>A science explainer for young people</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="skin-canvas">
+      <div class="patch-blob blob1"></div>
+      <div class="patch-blob blob2"></div>
+      <div class="patch-blob blob3"></div>
+      <div class="patch-blob blob4"></div>
+      <span class="skin-label">Depigmentation patterns</span>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE -->
+<article class="article">
+
+  <p class="intro-pull">"Vitiligo is not a rash, not a burn, not something you can catch — it's your own immune system, confused and working against the cells that give your skin its colour."</p>
+
+  <p>You might have noticed patches of lighter skin on someone's hands, face, or arms — or maybe on your own body. These bright white patches don't hurt, don't itch, and can't spread from person to person. But they can feel overwhelming, especially when they appear during the teenage years, when how you look feels like everything. So what's actually going on beneath the surface?</p>
+
+  <p>The answer lives in your skin cells — specifically, in a type of cell called a <strong>melanocyte</strong>.</p>
+
+  <!-- STAT BLOCK -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">~1%</div>
+      <div class="stat-label">of people worldwide live with vitiligo</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">½</div>
+      <div class="stat-label">of all cases begin before age 20</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">countries where vitiligo research is ongoing</div>
+    </div>
+  </div>
+
+  <h2>First, What Does Healthy Skin Do?</h2>
+
+  <p>Your skin is your largest organ — and it's far more than a wrapper. It regulates temperature, shields you from bacteria, and — crucially for this story — produces a pigment called <strong>melanin</strong> that gives your skin, hair, and eyes their colour.</p>
+
+  <p>Melanin is made by melanocytes, which sit in the deepest layer of your skin's outer surface (the epidermis). Think of melanocytes as tiny paint factories: they produce melanin and package it into structures called melanosomes, which are then shared with the surrounding skin cells. The more melanin you have, the deeper your skin tone. Melanin also absorbs UV radiation from the sun — acting as a natural sunscreen for your cells.</p>
+
+  <p>In a healthy person, melanocytes live quietly in the skin, doing their job without attracting attention. In vitiligo, that quiet life is disrupted — permanently, in patches.</p>
+
+  <h2>What Is Vitiligo, Exactly?</h2>
+
+  <p>Vitiligo (pronounced vit-ih-LY-go) is a <strong>chronic autoimmune disease</strong>. "Autoimmune" means the body's own defence system — the immune system — mistakenly attacks healthy tissue. In vitiligo's case, the target is melanocytes. When those cells are destroyed and not replaced, the skin in that area loses its colour entirely, leaving behind a milky-white patch.</p>
+
+  <p>Vitiligo is <strong>not contagious</strong>. You cannot catch it by touching someone, sharing towels, or any other form of contact. It's also not life-threatening — but it can have a serious impact on mental health, particularly during the teenage years when appearance feels deeply tied to identity.</p>
+
+  <div class="callout">
+    <div class="callout-bar warm"></div>
+    <div class="callout-body warm">
+      <p class="callout-title warm">Why It Matters for Teenagers</p>
+      <p>Research shows that people with vitiligo are more likely to experience depression, anxiety, and social avoidance than those without the condition. For teenagers — whose sense of self is still forming — visible skin changes can significantly affect confidence and wellbeing. Understanding the science behind vitiligo is one step toward reducing the stigma around it.</p>
+    </div>
+  </div>
+
+  <h2>Step by Step: How Vitiligo Develops</h2>
+
+  <p>Scientists now understand that vitiligo doesn't have a single cause — it develops through a chain of events that starts at the cellular level and eventually involves the entire immune system. Here's how it unfolds:</p>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <p class="step-title">Melanocytes Are Unusually Fragile</p>
+        <p>In people with vitiligo, melanocytes are less able to handle the normal wear-and-tear of everyday life. Cells are constantly dealing with internal and external stress — pollution, UV light, even normal metabolism produces byproducts that can damage them. Healthy cells have repair systems to cope. Vitiligo melanocytes don't cope as well.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <p class="step-title">Oxidative Stress Builds Up</p>
+        <p>Inside these already-vulnerable cells, a process called <strong>oxidative stress</strong> begins to accumulate. You can think of this like rust forming on metal — harmful molecules called <strong>reactive oxygen species (ROS)</strong> build up, including a substance called hydrogen peroxide (yes, the same compound used to bleach hair). Normally, an enzyme called <strong>catalase</strong> breaks down hydrogen peroxide before it causes damage. In vitiligo skin, catalase levels are much lower — meaning the "rust" keeps building.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <p class="step-title">Distress Signals Are Sent Out</p>
+        <p>As the damage mounts, the struggling melanocytes start releasing <strong>distress signals</strong> — molecular alarm bells. One of the key signals is a protein called <strong>HSP70i</strong> (heat shock protein 70i). These proteins are normally found inside cells, but when cells are under severe stress, they leak out and act as danger flags to the immune system.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <p class="step-title">The Immune System Is Called In</p>
+        <p>The immune system responds to these distress signals. Specialised cells called <strong>dendritic cells</strong> — which patrol the body looking for threats — pick up the HSP70i signals and the melanocyte debris. They process it and present it to another type of immune cell: <strong>T cells</strong>. This is the critical handover moment where the immune system starts treating melanocytes as if they were foreign invaders.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <p class="step-title">T Cells Launch an Attack</p>
+        <p>A specific type of T cell called <strong>cytotoxic CD8⁺ T cells</strong> moves into the skin and begins killing melanocytes. These cells are normally used to destroy virus-infected cells and cancer cells — but in vitiligo, they're mistakenly targeting healthy melanocytes. The attack is efficient and targeted.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <p class="step-title">The Attack Keeps Going — and Going</p>
+        <p>What makes vitiligo particularly difficult is that the immune attack doesn't simply stop once it starts. The skin releases chemical signals — including proteins called <strong>IFN-γ</strong> (interferon-gamma) and chemokines like <strong>CXCL9</strong> and <strong>CXCL10</strong> — that keep recruiting more immune cells to the area. Meanwhile, ongoing oxidative stress continues to amplify the autoimmune response. The result is a self-reinforcing cycle that the body struggles to shut down on its own.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-content">
+        <p class="step-title">White Patches Form</p>
+        <p>As melanocytes in a particular area are destroyed and not replaced, that area of skin stops producing melanin entirely. The result is the characteristic <strong>milky-white patches</strong> of vitiligo. These patches can appear anywhere on the body and vary in size. Over time, they may expand as the immune attack continues — or, in some cases, remain stable.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout">
+    <div class="callout-bar"></div>
+    <div class="callout-body">
+      <p class="callout-title">The Big Picture</p>
+      <p>Vitiligo is ultimately a case of mistaken identity. A chain of events — starting with fragile cells unable to handle stress — sets off an immune response that, once triggered, is difficult to stop. The melanocytes aren't dangerous. The immune system just can't tell the difference. Understanding this doesn't make the patches disappear, but it does reframe the experience: vitiligo is not a personal failing, not a sign of poor health, and not anyone's fault.</p>
+    </div>
+  </div>
+
+  <h2>So, What Causes Vitiligo in the First Place?</h2>
+
+  <p>The honest answer is: it's complicated. Vitiligo is considered <strong>multifactorial</strong>, meaning it results from a combination of genetic predisposition and environmental triggers — not one single cause.</p>
+
+  <p>If you have a close family member with vitiligo, your risk is higher — suggesting genes play a role. Researchers have identified several genes linked to immune regulation that appear more often in people with vitiligo. However, having those genes doesn't guarantee you'll develop the condition — environmental or emotional triggers seem to be needed to set the process in motion. These can include emotional stress, sunburn, skin injuries, or illness.</p>
+
+  <h2>What Does This Mean for Real Life?</h2>
+
+  <p>Vitiligo doesn't affect your overall health, your intelligence, your strength, or your lifespan. But it can affect how you feel about yourself — and that matters just as much. If you or someone you know has vitiligo, the most important thing to understand is that the skin changes are the result of a complex biological process — not contamination, not weakness, not something to be ashamed of.</p>
+
+  <p>Research into treatments is ongoing. Existing options — from topical creams that calm the immune response to light therapy and, more recently, targeted medications — focus on slowing or reversing the immune attack. Some people see significant repigmentation; others do not. The science is advancing, and awareness is growing.</p>
+
+  <p>Knowing why your skin looks the way it does is a form of power. And the more people understand vitiligo — really understand it, at the cellular level — the less room there is for stigma, staring, or silence.</p>
+
+</article>
+
+<!-- FOOTER / REFERENCES -->
+<footer>
+  <strong>Written for educational purposes.</strong> This article is based on peer-reviewed scientific research on vitiligo pathophysiology.
+  <div class="refs">
+    <p class="ref-title">References</p>
+    <p>Al-Smadi, K., Imran, M., Leite-Silva, V. R., & Mohammed, Y. (2023). Vitiligo: A review of aetiology, pathogenesis, treatment, and psychosocial impact. <em>Cosmetics, 10</em>(3), 84.</p>
+    <p>Diotallevi, F., et al. (2023). Vitiligo, from Pathogenesis to Therapeutic Advances: State of the Art. <em>International Journal of Molecular Sciences, 24</em>(5), 4910.</p>
+    <p>Ezzedine, K., et al. (2021). Psychosocial Effects of Vitiligo: A Systematic Literature Review. <em>American Journal of Clinical Dermatology, 22</em>(6), 757–774.</p>
+    <p>Osinubi, O., et al. (2017). The prevalence of psychological comorbidity in people with vitiligo. <em>British Journal of Dermatology, 178</em>(4), 863–878.</p>
+    <p>Rashighi, M., & Harris, J. E. (2017). Vitiligo pathogenesis and emerging treatments. <em>Dermatologic Clinics, 35</em>(2), 257–265.</p>
+  </div>
+</footer>
+
+</body>
+</html>
